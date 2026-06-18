@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - FinanceTracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+
+    <div class="sm:mx-auto w-full max-w-md">
+        <a href="index.html" class="text-center block text-3xl font-black text-emerald-600 mb-6">💰 FinanceTracker</a>
+        <div class="bg-white py-8 px-4 shadow-xl rounded-2xl sm:px-10 border border-slate-200">
+            
+            <div class="flex border-b border-slate-200 mb-6 text-center text-sm font-semibold">
+                <button id="loginTab" class="w-1/2 pb-4 text-emerald-600 border-b-2 border-emerald-600" onclick="switchAuth('login')">Sign In</button>
+                <button id="registerTab" class="w-1/2 pb-4 text-slate-400 hover:text-slate-600" onclick="switchAuth('register')">Register Account</button>
+            </div>
+
+            <form class="space-y-5" action="dashboard.html">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700">Email Address</label>
+                    <input type="email" required class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:border-emerald-500 focus:bg-white outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700">Password</label>
+                    <input type="password" required class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:border-emerald-500 focus:bg-white outline-none transition">
+                </div>
+                <div id="confirmPasswordGroup" class="hidden">
+                    <label class="block text-sm font-medium text-slate-700">Confirm Password</label>
+                    <input type="password" class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:border-emerald-500 focus:bg-white outline-none transition">
+                </div>
+
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none transition">
+                    Continue to Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchAuth(type) {
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const confirmGroup = document.getElementById('confirmPasswordGroup');
+
+            if (type === 'register') {
+                registerTab.className = "w-1/2 pb-4 text-emerald-600 border-b-2 border-emerald-600 font-bold";
+                loginTab.className = "w-1/2 pb-4 text-slate-400 hover:text-slate-600 font-semibold";
+                confirmGroup.classList.remove('hidden');
+            } else {
+                loginTab.className = "w-1/2 pb-4 text-emerald-600 border-b-2 border-emerald-600 font-bold";
+                registerTab.className = "w-1/2 pb-4 text-slate-400 hover:text-slate-600 font-semibold";
+                confirmGroup.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

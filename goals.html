@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets & Goals - FinanceTracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 flex min-h-screen antialiased">
+
+    <aside class="w-64 bg-white border-r border-slate-200 h-screen fixed p-6 flex flex-col justify-between z-40">
+        <div class="space-y-8">
+            <h2 class="text-2xl font-black text-emerald-600 tracking-tight">💰 FinanceTracker</h2>
+            <nav class="space-y-2">
+                <a href="dashboard.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>📊</span> <span>Dashboard</span></a>
+                <a href="expenses.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>💸</span> <span>Cash Flow Manager</span></a>
+                <a href="goals.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl bg-emerald-50 text-emerald-700 font-bold"><span>🎯</span> <span>Budgets & Goals</span></a>
+                <a href="reports.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>📈</span> <span>Analytics Reports</span></a>
+            </nav>
+        </div>
+        <div class="pt-4 border-t border-slate-100 space-y-1">
+    <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-semibold transition">
+        <span>👤</span> <span>User Profile</span>
+    </a>
+    
+    <a href="#" onclick="alert('Access Restricted: Admin Credentials Required.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-400 hover:bg-amber-50 hover:text-amber-700 text-xs font-bold tracking-wide transition">
+        <span>🛡️</span> <span>SYSTEM ADMIN</span>
+    </a>
+    </div>
+    </aside>
+
+    <main class="ml-64 p-10 w-full">
+        <header class="mb-10 border-b border-slate-200 pb-5">
+            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Budgets & Savings Hub</h1>
+            <p class="text-slate-500 text-sm mt-1">Manage limits and watch your emergency reserves grow.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Create a New Goal</h3>
+                <form id="goalForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Goal Name</label>
+                        <input type="text" id="goalName" placeholder="e.g., Emergency Fund, New Laptop" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500 focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Target Amount ($)</label>
+                        <input type="number" id="goalTarget" placeholder="1000.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500 focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Current Saved ($)</label>
+                        <input type="number" id="goalCurrent" placeholder="250.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500 focus:bg-white">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-sm transition">Lock In Target Goal</button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2">
+                <h3 class="text-lg font-bold text-slate-900 mb-6">Active Savings Goals Progress</h3>
+                <div id="goalsContainer" class="space-y-6">
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const goalForm = document.getElementById('goalForm');
+        const goalsContainer = document.getElementById('goalsContainer');
+
+        function getGoals() {
+            return JSON.parse(localStorage.getItem('savingsGoals')) || [
+                { name: "Emergency Contingency Reserve", target: 10000, current: 6500 },
+                { name: "Tech Workspace Upgrade Hardware", target: 2500, current: 1200 }
+            ];
+        }
+
+        function displayGoals() {
+            const goals = getGoals();
+            goalsContainer.innerHTML = '';
+
+            goals.forEach((goal, idx) => {
+                const percent = Math.min(Math.round((goal.current / goal.target) * 100), 100);
+                const itemHtml = `
+                    <div class="border border-slate-100 p-4 rounded-xl bg-slate-50 relative">
+                        <div class="flex justify-between text-sm font-bold text-slate-800 mb-2">
+                            <span>🎯 ${goal.name}</span>
+                            <span class="text-emerald-600">$${goal.current} <span class="text-slate-400 font-normal">of $${goal.target} (${percent}%)</span></span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3">
+                            <div class="bg-emerald-600 h-3 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                        <button onclick="deleteGoal(${idx})" class="absolute top-4 right-4 text-slate-300 hover:text-rose-600 font-bold text-xs">✕ Remove</button>
+                    </div>
+                `;
+                goalsContainer.insertAdjacentHTML('beforeend', itemHtml);
+            });
+        }
+
+        goalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const goals = getGoals();
+            goals.push({
+                name: document.getElementById('goalName').value,
+                target: parseFloat(document.getElementById('goalTarget').value),
+                current: parseFloat(document.getElementById('goalCurrent').value)
+            });
+            localStorage.setItem('savingsGoals', JSON.stringify(goals));
+            goalForm.reset();
+            displayGoals();
+        });
+
+        window.deleteGoal = function(idx) {
+            const goals = getGoals();
+            goals.splice(idx, 1);
+            localStorage.setItem('savingsGoals', JSON.stringify(goals));
+            displayGoals();
+        }
+
+        displayGoals();
+    </script>
+</body>
+</html>
