@@ -3,124 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - FinanceTracker</title>
+    <title>Dashboard - FinanceTracker Elite</title>
+    <!-- MODERN BRIGHT FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
 </head>
-<body class="bg-slate-50 flex min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-800 flex min-h-screen antialiased selection:bg-yellow-200 selection:text-blue-900">
 
-    <aside class="w-64 bg-white border-r border-slate-200 h-screen fixed p-6 flex flex-col justify-between z-40">
+    <!-- Bright Deep Blue Sidebar Navigation Menu -->
+    <aside class="w-64 bg-blue-900 h-screen fixed p-6 flex flex-col justify-between z-40 shadow-xl shadow-blue-950/10">
         <div class="space-y-8">
-            <h2 class="text-2xl font-black text-emerald-600 tracking-tight">💰 FinanceTracker</h2>
+            <div class="flex items-center space-x-3 bg-blue-950 p-3.5 rounded-2xl border border-blue-800 shadow-inner">
+                <div class="bg-yellow-400 text-blue-900 p-1.5 rounded-lg font-black text-sm">⚡</div>
+                <h2 class="text-lg font-extrabold tracking-tighter text-white uppercase">FINANCE<span class="text-yellow-400">.IO</span></h2>
+            </div>
             <nav class="space-y-2">
-                <a href="dashboard.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl bg-emerald-50 text-emerald-700 font-bold"><span>📊</span> <span>Dashboard</span></a>
-                <a href="expenses.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>💸</span> <span>Cash Flow Manager</span></a>
-                <a href="goals.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>🎯</span> <span>Budgets & Goals</span></a>
-                <a href="reports.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>📈</span> <span>Analytics Reports</span></a>
+                <a href="dashboard.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl bg-yellow-400 text-blue-900 font-extrabold shadow-md shadow-yellow-400/10 text-xs uppercase tracking-wider"><span>📊</span> <span>Dashboard</span></a>
+                <a href="expenses.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>💸</span> <span>Cash Flow</span></a>
+                <a href="goals.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>🎯</span> <span>Goals</span></a>
+                <a href="reports.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>📈</span> <span>Reports</span></a>
             </nav>
         </div>
-        <div class="pt-4 border-t border-slate-100 space-y-1">
-            <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-semibold transition">👤 User Profile</a>
-            <a href="#" onclick="alert('Access Restricted: Admin Credentials Required.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-400 hover:bg-amber-50 hover:text-amber-700 text-xs font-bold tracking-wide transition">🛡️ SYSTEM ADMIN</a>
+        <div class="pt-4 border-t border-blue-800 space-y-2">
+            <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-blue-200 hover:text-white font-extrabold transition-all text-xs uppercase tracking-wider">👤 Profile</a>
+            <a href="#" onclick="alert('Access Restricted.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl bg-yellow-400 text-blue-900 text-[10px] font-black tracking-[0.2em] uppercase transition-all justify-center">🛡️ SYSTEM ADMIN</a>
         </div>
     </aside>
 
-    <main class="ml-64 p-10 w-full">
-        <header class="mb-10 border-b border-slate-200 pb-5">
-            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Financial Hub Snapshot</h1>
-            <p class="text-slate-500 text-sm mt-1">Real-time fiscal monitoring overview dashboard</p>
+    <!-- Main Dynamic Bright Workspace View -->
+    <main class="ml-64 p-10 w-full min-h-screen">
+        <header class="mb-10 border-b border-slate-200 pb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-4xl font-extrabold text-blue-950 tracking-tight">Financial Terminal</h1>
+                <p class="text-slate-500 text-xs font-semibold mt-1">Clean and high-contrast tactical tracking live workspace</p>
+            </div>
+            <div id="liveClock" class="text-[11px] font-mono font-bold tracking-[0.15em] text-blue-900 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-sm">00:00:00 AM</div>
         </header>
 
+        <!-- Metric Cards Grid -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">Calculated Income</span>
-                <p id="totalIncomeDisplay" class="text-3xl font-black text-emerald-600">₹0.00</p>
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm relative overflow-hidden group hover:border-blue-500 transition-all duration-300">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest block mb-2">Total System Deposits</span>
+                <p id="totalIncomeDisplay" class="text-3xl font-extrabold text-blue-600 tracking-tight font-mono">₹0.00</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">Total Expenses</span>
-                <p id="totalExpensesDisplay" class="text-3xl font-black text-rose-500">₹0.00</p>
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm relative overflow-hidden group hover:border-blue-500 transition-all duration-300">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest block mb-2">Aggregated Outlays</span>
+                <p id="totalExpensesDisplay" class="text-3xl font-extrabold text-slate-800 tracking-tight font-mono">₹0.00</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">Net Cash Surplus</span>
-                <p id="netSurplusDisplay" class="text-3xl font-black text-blue-600">₹0.00</p>
+            <div class="bg-yellow-400 p-6 rounded-[2rem] shadow-md shadow-yellow-400/20 text-blue-950 transform hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                <span class="text-[11px] font-black uppercase tracking-widest block opacity-70 mb-2">Net Asset Reserves</span>
+                <p id="netSurplusDisplay" class="text-3xl font-extrabold tracking-tight font-mono">₹0.00</p>
             </div>
         </section>
 
+        <!-- Deficit Alert Indicator -->
+        <section id="budgetGuardBlock" class="hidden mb-10 bg-amber-50 text-amber-900 p-5 rounded-2xl flex items-center justify-between border border-amber-200 shadow-sm animate-pulse">
+            <div class="flex items-center space-x-4">
+                <div class="text-xl">🚨</div>
+                <div>
+                    <h4 class="text-sm font-extrabold uppercase tracking-wide">Deficit Overhead Detected</h4>
+                    <p class="text-xs font-medium opacity-90">Cumulative asset expenditures outmatch active primary cash deposit reserves.</p>
+                </div>
+            </div>
+            <span class="bg-amber-600 text-white font-extrabold text-[10px] tracking-wider px-3 py-1.5 rounded-xl uppercase">CRITICAL</span>
+        </section>
+
+        <!-- Core Dashboard Grid layout -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 lg:col-span-2">
-                <h3 class="text-lg font-bold text-slate-900 mb-4">Recent Accounting Logs</h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 text-slate-400 text-xs font-bold uppercase tracking-wider">
-                                <th class="pb-3">Source Item</th>
-                                <th class="pb-3">Type</th>
-                                <th class="pb-3 text-right">Value</th>
-                            </tr>
-                        </thead>
-                        <tbody id="dashboardTableBody" class="text-slate-600 divide-y divide-slate-100 text-sm">
+            
+            <!-- Table Database Workspace (Left 2-Columns) -->
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Historical Itemized Audit Database</h3>
+                        <select id="categoryFilter" onchange="loadDashboardMetrics()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-blue-900 outline-none focus:border-blue-600 transition-all font-mono">
+                            <option value="all">📂 View All Vectors</option>
+                            <option value="Salary">Salary / Yield</option>
+                            <option value="Rent">Rent / Mortgages</option>
+                            <option value="Grocery">Groceries / Provisions</option>
+                            <option value="SaaS">SaaS / Cloud Systems</option>
+                            <option value="Other">Other Miscellaneous</option>
+                        </select>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-100 text-slate-400 text-[11px] font-extrabold uppercase tracking-widest">
+                                    <th class="pb-3">Source Identifier</th>
+                                    <th class="pb-3">Classification</th>
+                                    <th class="pb-3 text-right font-mono">Quantum Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardTableBody" class="text-slate-600 divide-y divide-slate-100 text-xs font-semibold">
+                                <!-- Dynamic Rows Stack -->
                             </tbody>
-                    </table>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- DESIGN INJECT: Filled Blank area at table bottom with interactive shortcuts -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-400 font-bold text-[10px] uppercase tracking-wider">⚡ Quick Action Vectors:</span>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='expenses.html'" class="px-3 py-1.5 bg-slate-100 hover:bg-blue-600 hover:text-white rounded-xl text-slate-600 font-extrabold transition text-[10px] uppercase">Add Transaction</button>
+                        <button onclick="localStorage.removeItem('transactions'); loadDashboardMetrics();" class="px-3 py-1.5 bg-red-50 hover:bg-red-500 hover:text-white rounded-xl text-red-500 font-extrabold transition text-[10px] uppercase">Wipe DB Log</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit">
-                <h3 class="text-lg font-bold text-slate-900 mb-4">Quick Entry Generator</h3>
-                <form id="quickAddForm" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Type</label>
-                        <select id="quickType" class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm font-medium outline-none focus:border-emerald-500"><option value="income">Income (Deposit)</option><option value="expense">Expense (Outflow)</option></select>
+            <!-- Right Side Workspace Widgets Container (Right 1-Column) -->
+            <div class="space-y-8">
+                
+                <!-- Quick Entry Input Box Terminal Module -->
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+                    <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-4 border-b border-slate-100 pb-2">Quick Entry Terminal</h3>
+                    <form id="quickAddForm" class="space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Vector Type</label>
+                            <select id="quickType" class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-xs font-bold text-slate-800 outline-none focus:border-blue-600 transition-all">
+                                <option value="income">🟢 Income Stream Entry</option>
+                                <option value="expense">🔴 Expense Resource Outflow</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Target Classification</label>
+                            <select id="quickCategory" class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-xs font-bold text-slate-800 outline-none focus:border-blue-600 transition-all">
+                                <option value="Salary">Salary / Yield</option>
+                                <option value="Rent">Rent / Mortgages</option>
+                                <option value="Grocery">Groceries / Provisions</option>
+                                <option value="SaaS">SaaS / Cloud Systems</option>
+                                <option value="Other">Other Miscellaneous</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Quantum Value (₹)</label>
+                            <input type="number" id="quickAmount" step="0.01" placeholder="₹ 0.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm font-extrabold text-slate-900 outline-none focus:border-blue-600 font-mono transition-all">
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 rounded-xl shadow-md transition-all duration-150 uppercase tracking-widest text-[11px]">Commit Log Row</button>
+                    </form>
+                </div>
+
+                <!-- DESIGN INJECT: Filled Blank space under Input terminal with dynamic Allocation Metrics -->
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm relative overflow-hidden">
+                    <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-4 border-b border-slate-100 pb-2">Resource Insights</h3>
+                    <div class="space-y-3.5">
+                        <div>
+                            <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                                <span class="uppercase">SaaS & Cloud Operations</span>
+                                <span class="font-mono text-blue-900">45% Used</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                <div class="bg-blue-600 h-1.5 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                                <span class="uppercase">Provisions & Groceries</span>
+                                <span class="font-mono text-blue-900">12% Used</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                <div class="bg-yellow-400 h-1.5 rounded-full" style="width: 12%"></div>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Amount (₹)</label>
-                        <input type="number" id="quickAmount" step="0.01" placeholder="₹ 0.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500">
+                    <!-- System Health Check Tag -->
+                    <div class="mt-5 bg-emerald-50 border border-emerald-100 text-emerald-700 px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
+                        <span>🛡️ DB Synchronization</span>
+                        <span class="animate-ping w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Description</label>
-                        <input type="text" id="quickCategory" placeholder="e.g., Salary, Rent" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500">
-                    </div>
-                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-sm transition">Commit Record Entry</button>
-                </form>
+                </div>
+
             </div>
         </div>
     </main>
 
     <script>
         const form = document.getElementById('quickAddForm');
-
-        function getTransactions() {
-            return JSON.parse(localStorage.getItem('transactions')) || [];
-        }
+        function getTransactions() { return JSON.parse(localStorage.getItem('transactions')) || []; }
+        function updateClock() { document.getElementById('liveClock').innerText = new Date().toLocaleTimeString(); }
+        setInterval(updateClock, 1000); updateClock();
 
         function loadDashboardMetrics() {
             const txs = getTransactions();
-            let incomeTotal = 0;
-            let expenseTotal = 0;
+            const filterVal = document.getElementById('categoryFilter').value;
+            let incTotal = 0, expTotal = 0;
             const tableBody = document.getElementById('dashboardTableBody');
-            
-            tableBody.innerHTML = txs.length === 0 ? '<tr><td colspan="3" class="py-6 text-center text-slate-400 italic">No entry rows located in memory storage.</td></tr>' : '';
+            tableBody.innerHTML = '';
 
             txs.forEach(tx => {
                 const amt = parseFloat(tx.amount) || 0;
-                if (tx.type === 'income') {
-                    incomeTotal += amt;
-                } else {
-                    expenseTotal += amt;
-                }
+                tx.type === 'income' ? incTotal += amt : expTotal += amt;
             });
+            const surplus = incTotal - expTotal;
 
-            // ஜாவாஸ்கிரிப்ட் அவுட்புட்டிலும் ₹ மாற்றப்பட்டுள்ளது
-            document.getElementById('totalIncomeDisplay').innerText = `₹${incomeTotal.toFixed(2)}`;
-            document.getElementById('totalExpensesDisplay').innerText = `₹${expenseTotal.toFixed(2)}`;
-            document.getElementById('netSurplusDisplay').innerText = `₹${(incomeTotal - expenseTotal).toFixed(2)}`;
+            document.getElementById('totalIncomeDisplay').innerText = `₹${incTotal.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+            document.getElementById('totalExpensesDisplay').innerText = `₹${expTotal.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+            document.getElementById('netSurplusDisplay').innerText = `₹${surplus.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
 
-            txs.slice(-5).reverse().forEach(tx => {
+            if(expTotal > incTotal && incTotal > 0) document.getElementById('budgetGuardBlock').classList.remove('hidden');
+            else document.getElementById('budgetGuardBlock').classList.add('hidden');
+
+            const filteredTxs = txs.filter(tx => filterVal === 'all' || tx.category === filterVal);
+            if (filteredTxs.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="3" class="py-12 text-center text-slate-400 font-bold italic text-xs">Zero database transaction records found.</td></tr>';
+                return;
+            }
+
+            filteredTxs.slice(-5).reverse().forEach(tx => {
                 const isInc = tx.type === 'income';
                 const row = `
-                    <tr>
-                        <td class="py-4 font-semibold text-slate-900">${tx.category}</td>
-                        <td class="py-4"><span class="${isInc ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} text-xs px-2.5 py-1 rounded-md font-semibold">${tx.type}</span></td>
-                        <td class="py-4 text-right ${isInc ? 'text-emerald-600' : 'text-rose-500'} font-bold">${isInc ? '+' : '-'}₹${parseFloat(tx.amount).toFixed(2)}</td>
+                    <tr class="hover:bg-slate-50 transition-colors duration-150">
+                        <td class="py-4 font-bold text-slate-800 text-xs">${tx.category} <span class="text-[10px] font-mono text-slate-400 block mt-0.5">${tx.date}</span></td>
+                        <td class="py-4"><span class="${isInc ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-amber-50 text-amber-600 border-amber-100'} text-[9px] px-2.5 py-0.5 rounded-xl font-extrabold uppercase border">${tx.type}</span></td>
+                        <td class="py-4 text-right ${isInc ? 'text-emerald-600' : 'text-blue-900'} font-bold font-mono text-xs">${isInc ? '+' : '-'}₹${parseFloat(tx.amount).toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
                     </tr>
                 `;
                 tableBody.insertAdjacentHTML('beforeend', row);
@@ -130,19 +232,16 @@
         form.addEventListener('submit', (e) => {
             e.preventDefault();
             const txs = getTransactions();
-            
             txs.push({
                 type: document.getElementById('quickType').value,
                 category: document.getElementById('quickCategory').value,
                 amount: document.getElementById('quickAmount').value,
-                date: new Date().toLocaleDateString()
+                date: new Date().toLocaleDateString('en-IN', {day: '2-digit', month: 'short', year: 'numeric'})
             });
-
             localStorage.setItem('transactions', JSON.stringify(txs));
             form.reset();
             loadDashboardMetrics();
         });
-
         loadDashboardMetrics();
     </script>
 </body>

@@ -3,79 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytics Reports - FinanceTracker</title>
+    <title>Analytics Reports - FinanceTracker Elite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
 </head>
-<body class="bg-slate-50 flex min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-800 flex min-h-screen antialiased">
 
-    <aside class="w-64 bg-white border-r border-slate-200 h-screen fixed p-6 flex flex-col justify-between z-40">
+    <aside class="w-64 bg-blue-900 h-screen fixed p-6 flex flex-col justify-between z-40 shadow-xl shadow-blue-950/10">
         <div class="space-y-8">
-            <h2 class="text-2xl font-black text-emerald-600 tracking-tight">💰 FinanceTracker</h2>
+            <div class="flex items-center space-x-3 bg-blue-950 p-3.5 rounded-2xl border border-blue-800 shadow-inner">
+                <div class="bg-yellow-400 text-blue-900 p-1.5 rounded-lg font-black text-sm">⚡</div>
+                <h2 class="text-lg font-extrabold tracking-tighter text-white uppercase">FINANCE<span class="text-yellow-400">.IO</span></h2>
+            </div>
+            
             <nav class="space-y-2">
-                <a href="dashboard.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>📊</span> <span>Dashboard</span></a>
-                <a href="expenses.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>💸</span> <span>Cash Flow Manager</span></a>
-                <a href="goals.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>🎯</span> <span>Budgets & Goals</span></a>
-                <a href="reports.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl bg-emerald-50 text-emerald-700 font-bold"><span>📈</span> <span>Analytics Reports</span></a>
+                <a href="dashboard.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>📊</span> <span>Dashboard</span></a>
+                <a href="expenses.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>💸</span> <span>Cash Flow Manager</span></a>
+                <a href="goals.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>🎯</span> <span>Budgets & Goals</span></a>
+                <a href="reports.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl bg-yellow-400 text-blue-900 font-extrabold shadow-md shadow-yellow-400/10 text-xs uppercase tracking-wider"><span>📈</span> <span>Analytics Reports</span></a>
             </nav>
         </div>
-        <div class="pt-4 border-t border-slate-100 space-y-1">
-    <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-semibold transition">
-        <span>👤</span> <span>User Profile</span>
-    </a>
-    
-    <a href="#" onclick="alert('Access Restricted: Admin Credentials Required.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-400 hover:bg-amber-50 hover:text-amber-700 text-xs font-bold tracking-wide transition">
-        <span>🛡️</span> <span>SYSTEM ADMIN</span>
-    </a>
-</div>
+
+        <div class="pt-4 border-t border-blue-800 space-y-2">
+            <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-blue-200 hover:text-white font-extrabold transition-all text-xs uppercase tracking-wider">👤 Profile</a>
+            <a href="#" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl bg-yellow-400 text-blue-900 text-[10px] font-black tracking-[0.2em] uppercase justify-center">🛡️ SYSTEM ADMIN</a>
+        </div>
     </aside>
 
-    <main class="ml-64 p-10 w-full">
-        <header class="mb-10 border-b border-slate-200 pb-5">
-            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Visual Metrics Processing</h1>
-            <p class="text-slate-500 text-sm mt-1">Aggregated dynamic canvas algorithmic accounting data rendering engine analysis</p>
+    <main class="ml-64 p-12 w-full min-h-screen">
+        
+        <header class="mb-10 border-b border-slate-200 pb-6">
+            <h1 class="text-4xl font-extrabold text-blue-950 tracking-tight">Visual Metrics Processing</h1>
+            <p class="text-slate-500 text-xs font-semibold mt-1">Aggregated dynamic canvas algorithmic accounting data rendering engine analysis</p>
         </header>
 
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 class="text-base font-bold text-slate-900 mb-4">Quarterly Trend Comparative Momentum Analysis</h3>
-                <div class="relative w-full aspect-video"><canvas id="cashFlowChartEngineCanvasNode"></canvas></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-6 rounded-[2.5rem] border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="mb-4">
+                    <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest text-center lg:text-left">Quarterly Trend Comparative Momentum Analysis</h3>
+                </div>
+                <div class="w-full h-64 p-2">
+                    <canvas id="blueYellowBarChart"></canvas>
+                </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 class="text-base font-bold text-slate-900 mb-4">Outbound Allocation Segment Focus Distribution</h3>
-                <div class="relative w-full aspect-video flex justify-center"><canvas id="distributionPieChartEngineCanvasNode"></canvas></div>
+            <div class="bg-white p-6 rounded-[2.5rem] border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="mb-4">
+                    <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest text-center lg:text-left">Outbound Allocation Segment Focus Distribution</h3>
+                </div>
+                <div class="w-full h-64 flex items-center justify-center p-2 relative">
+                    <div class="max-w-[240px] w-full">
+                        <canvas id="blueYellowDoughnutChart"></canvas>
+                    </div>
+                </div>
             </div>
+
         </div>
     </main>
 
     <script>
-        const flowCanvasElementReferenceNode = document.getElementById('cashFlowChartEngineCanvasNode').getContext('2d');
-        new Chart(flowCanvasElementReferenceNode, {
+        // 1. Bar Chart: Rendered with Royal Blue & Vibrant Yellow Palette Node
+        const ctxBar = document.getElementById('blueYellowBarChart').getContext('2d');
+        new Chart(ctxBar, {
             type: 'bar',
             data: {
                 labels: ['Q1 Target Frame', 'Q2 Target Frame', 'Q3 Target Frame'],
                 datasets: [
-                    { label: 'Resource Influx Inflow Streams', data: [14200, 15900, 18500], backgroundColor: '#059669', borderRadius: 6 },
-                    { label: 'Resource Asset Outbound Outlays', data: [9100, 8400, 11200], backgroundColor: '#e11d48', borderRadius: 6 }
+                    {
+                        label: 'Resource Influx Inflow Streams',
+                        data: [14200, 16000, 18500],
+                        backgroundColor: '#1e3a8a', // Deep Royal Blue
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Resource Asset Outbound Outlays',
+                        data: [9200, 8500, 11200],
+                        backgroundColor: '#facc15', // Vibrant Sun Yellow
+                        borderRadius: 6
+                    }
                 ]
             },
-            options: { responsive: true, maintainAspectRatio: false }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { size: 10, family: 'Plus Jakarta Sans', weight: 'bold' }, color: '#475569' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 20000,
+                        ticks: { stepSize: 4000, font: { size: 10 } },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
+                }
+            }
         });
 
-        const allocationPieCanvasElementReferenceNode = document.getElementById('distributionPieChartEngineCanvasNode').getContext('2d');
-        new Chart(allocationPieCanvasElementReferenceNode, {
+        // 2. Doughnut Chart: Harmonized with deep gradients matching the interface
+        const ctxDoughnut = document.getElementById('blueYellowDoughnutChart').getContext('2d');
+        new Chart(ctxDoughnut, {
             type: 'doughnut',
             data: {
                 labels: ['Leasing Overhead Accounts', 'Daily Operational Logistics', 'Digital Enterprise Subscriptions'],
                 datasets: [{
-                    data: [4500, 2400, 1100],
-                    backgroundColor: ['#2563eb', '#d97706', '#db2777'],
-                    borderWidth: 0
+                    data: [55, 30, 15],
+                    backgroundColor: ['#1d4ed8', '#eab308', '#1e3a8a'], // Blues and Yellow accents
+                    borderWidth: 4,
+                    borderColor: '#ffffff',
+                    hoverOffset: 6
                 }]
             },
-            options: { responsive: true, maintainAspectRatio: false }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, font: { size: 10, family: 'Plus Jakarta Sans', weight: 'bold' }, color: '#475569', padding: 12 }
+                    }
+                },
+                cutout: '70%'
+            }
         });
     </script>
 </body>

@@ -3,58 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Authentication - FinanceTracker</title>
+    <title>User Profile - FinanceTracker Elite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
 </head>
-<body class="bg-slate-100 min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+<body class="bg-slate-50 text-slate-800 flex min-h-screen antialiased">
 
-    <div class="sm:mx-auto w-full max-w-md">
-        <a href="index.html" class="text-center block text-3xl font-black text-emerald-600 mb-6">💰 FinanceTracker</a>
-        <div class="bg-white py-8 px-4 shadow-xl rounded-2xl sm:px-10 border border-slate-200">
+    <aside class="w-64 bg-blue-900 h-screen fixed p-6 flex flex-col justify-between z-40 shadow-xl shadow-blue-950/10">
+        <div class="space-y-8">
+            <div class="flex items-center space-x-3 bg-blue-950 p-3.5 rounded-2xl border border-blue-800 shadow-inner">
+                <div class="bg-yellow-400 text-blue-900 p-1.5 rounded-lg font-black text-sm">⚡</div>
+                <h2 class="text-lg font-extrabold tracking-tighter text-white uppercase">FINANCE<span class="text-yellow-400">.IO</span></h2>
+            </div>
+            <nav class="space-y-2">
+                <a href="dashboard.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>📊</span> <span>Dashboard</span></a>
+                <a href="expenses.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>💸</span> <span>Cash Flow</span></a>
+                <a href="goals.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>🎯</span> <span>Goals</span></a>
+                <a href="reports.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>📈</span> <span>Reports</span></a>
+            </nav>
+        </div>
+        <div class="pt-4 border-t border-blue-800 space-y-2">
+            <a href="profile.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl bg-yellow-400 text-blue-900 font-extrabold shadow-md shadow-yellow-400/10 text-xs uppercase tracking-wider">👤 Profile</a>
+            <a href="#" onclick="alert('Access Restricted.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl bg-yellow-400 text-blue-900 text-[10px] font-black tracking-[0.2em] uppercase transition-all justify-center">🛡️ SYSTEM ADMIN</a>
+        </div>
+    </aside>
+
+    <main class="ml-64 p-10 w-full min-h-screen">
+        
+        <header class="mb-10 border-b border-slate-200 pb-6 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-extrabold text-blue-950 tracking-tight">Account Command Center</h1>
+                <p class="text-slate-500 text-xs font-semibold mt-1">Configure profile metrics, global parameters and cloud workspace credentials</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-100 px-4 py-2 rounded-xl text-xs font-bold text-blue-700 flex items-center gap-2">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Profile Synced
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
             
-            <div class="flex border-b border-slate-200 mb-6 text-center text-sm font-semibold">
-                <button id="loginTab" class="w-1/2 pb-4 text-emerald-600 border-b-2 border-emerald-600" onclick="switchAuth('login')">Sign In</button>
-                <button id="registerTab" class="w-1/2 pb-4 text-slate-400 hover:text-slate-600" onclick="switchAuth('register')">Register Account</button>
+            <div class="space-y-6">
+                <div class="bg-white rounded-[2rem] border border-slate-200/80 shadow-sm overflow-hidden text-center p-8 relative">
+                    <div class="absolute top-0 left-0 right-0 h-28 bg-blue-900 flex items-center justify-between px-6">
+                        <span class="text-[9px] text-yellow-400 font-bold uppercase tracking-widest font-mono">NODE // SECURE</span>
+                        <span class="text-[9px] text-blue-200/60 font-bold font-mono">v4.2.16</span>
+                    </div>
+
+                    <div class="relative z-10 mt-10 mb-4 inline-block">
+                        <div class="w-24 h-24 bg-gradient-to-tr from-yellow-400 to-amber-300 border-4 border-white rounded-3xl rotate-3 shadow-md flex items-center justify-center text-3xl transform hover:rotate-0 transition-transform duration-200 cursor-pointer">
+                            <span class="-rotate-3 hover:rotate-0 transition duration-200">👤</span>
+                        </div>
+                    </div>
+
+                    <h2 id="badgeName" class="text-xl font-extrabold text-blue-950 tracking-tight">Loading...</h2>
+                    <p id="badgeEmail" class="text-xs text-slate-400 font-mono font-bold mb-6">Loading...</p>
+                    
+                    <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-left">
+                        <div>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Security ID</span>
+                            <span class="text-xs font-bold text-blue-900 font-mono">#098-F2</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-bold text-slate-400 tracking-wider block uppercase">Network Layer</span>
+                            <span class="text-xs font-bold text-emerald-600 font-mono flex items-center gap-1">🟢 SSL_OK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-100/60 rounded-[2rem] p-6 text-blue-950 flex gap-4 items-start shadow-inner">
+                    <span class="text-xl bg-white p-2.5 rounded-xl shadow-sm border border-blue-100">💡</span>
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-blue-900 mb-1">Local Storage Sandbox</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-semibold">Your financial matrix remains offline inside your localized browser cache for optimal sovereign security.</p>
+                    </div>
+                </div>
             </div>
 
-            <form class="space-y-5" action="dashboard.html">
+            <div class="bg-white rounded-[2rem] border border-slate-200/80 shadow-sm p-8 xl:col-span-2 space-y-8">
+                
                 <div>
-                    <label class="block text-sm font-medium text-slate-700">Email Address</label>
-                    <input type="email" required class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:border-emerald-500 focus:bg-white outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-700">Password</label>
-                    <input type="password" required class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:border-emerald-500 focus:bg-white outline-none transition">
-                </div>
-                <div id="confirmPasswordGroup" class="hidden">
-                    <label class="block text-sm font-medium text-slate-700">Confirm Password</label>
-                    <input type="password" class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:border-emerald-500 focus:bg-white outline-none transition">
+                    <h3 class="text-sm font-extrabold text-blue-950 uppercase tracking-wider mb-1">Operational Environment Parameters</h3>
+                    <p class="text-xs text-slate-400 font-semibold">Alter registry keys and baseline operational liquidity criteria below</p>
                 </div>
 
-                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none transition">
-                    Continue to Dashboard
-                </button>
-            </form>
+                <form id="profileForm" class="space-y-6">
+                    
+                    <div class="bg-slate-50/50 p-6 rounded-2xl border border-slate-100 space-y-4">
+                        <span class="text-[10px] text-blue-600 font-black uppercase tracking-widest block mb-2">01 // Identity Vectors</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">User Handle / Display Name</label>
+                                <input type="text" id="inputName" required class="w-full border border-slate-200 rounded-xl p-3 bg-white text-xs font-bold text-slate-800 outline-none focus:border-blue-600 transition-all shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">Primary Contact Email</label>
+                                <input type="email" id="inputEmail" required class="w-full border border-slate-200 rounded-xl p-3 bg-white text-xs font-bold text-slate-800 outline-none focus:border-blue-600 transition-all shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50/50 p-6 rounded-2xl border border-slate-100 space-y-4">
+                        <span class="text-[10px] text-amber-500 font-black uppercase tracking-widest block mb-2">02 // Target Threshold Keys</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">Primary Operational Currency</label>
+                                <select id="inputCurrency" class="w-full border border-slate-200 rounded-xl p-3 bg-white text-xs font-bold text-slate-800 outline-none focus:border-blue-600 transition-all shadow-sm">
+                                    <option value="INR">INR (₹) - Indian Rupee Namespace</option>
+                                    <option value="USD">USD ($) - United States Dollar</option>
+                                    <option value="EUR">EUR (€) - European Union Euro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">Monthly System Outlay Cap (₹)</label>
+                                <input type="number" id="inputBudgetCap" placeholder="e.g. 150000" class="w-full border border-slate-200 rounded-xl p-3 bg-white text-xs font-extrabold text-blue-950 font-mono outline-none focus:border-blue-600 transition-all shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div class="text-[11px] font-semibold text-slate-400 text-center sm:text-left">
+                            By updating, you rewrite properties directly to client local variables.
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-8 py-3.5 rounded-xl shadow-md shadow-blue-600/10 uppercase tracking-widest text-[11px] transition-all border-b-4 border-blue-800 active:border-b-0">
+                            Apply Matrix Parameters
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
         </div>
-    </div>
+    </main>
 
     <script>
-        function switchAuth(type) {
-            const loginTab = document.getElementById('loginTab');
-            const registerTab = document.getElementById('registerTab');
-            const confirmGroup = document.getElementById('confirmPasswordGroup');
+        const profileForm = document.getElementById('profileForm');
+        
+        function loadUserProfile() {
+            const profile = JSON.parse(localStorage.getItem('userProfile')) || {
+                name: "Alex Harrison",
+                email: "alex.harrison@finance.io",
+                currency: "INR",
+                budgetCap: "150000"
+            };
 
-            if (type === 'register') {
-                registerTab.className = "w-1/2 pb-4 text-emerald-600 border-b-2 border-emerald-600 font-bold";
-                loginTab.className = "w-1/2 pb-4 text-slate-400 hover:text-slate-600 font-semibold";
-                confirmGroup.classList.remove('hidden');
-            } else {
-                loginTab.className = "w-1/2 pb-4 text-emerald-600 border-b-2 border-emerald-600 font-bold";
-                registerTab.className = "w-1/2 pb-4 text-slate-400 hover:text-slate-600 font-semibold";
-                confirmGroup.classList.add('hidden');
-            }
+            // Inject state fields array
+            document.getElementById('inputName').value = profile.name;
+            document.getElementById('inputEmail').value = profile.email;
+            document.getElementById('inputCurrency').value = profile.currency;
+            document.getElementById('inputBudgetCap').value = profile.budgetCap;
+
+            // Update decorative badge identity card views
+            document.getElementById('badgeName').innerText = profile.name;
+            document.getElementById('badgeEmail').innerText = profile.email;
         }
+
+        profileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const updatedProfile = {
+                name: document.getElementById('inputName').value,
+                email: document.getElementById('inputEmail').value,
+                currency: document.getElementById('inputCurrency').value,
+                budgetCap: document.getElementById('inputBudgetCap').value
+            };
+
+            localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
+            loadUserProfile();
+            alert("Terminal Status Code 200: Global account properties successfully committed.");
+        });
+
+        // Initialize mapping
+        loadUserProfile();
     </script>
 </body>
 </html>

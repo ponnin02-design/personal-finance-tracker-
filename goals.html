@@ -3,63 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Budgets & Goals - FinanceTracker</title>
+    <title>Budgets & Goals - FinanceTracker Elite</title>
+    <!-- MODERN BRIGHT FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
 </head>
-<body class="bg-slate-50 flex min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-800 flex min-h-screen antialiased">
 
-    <aside class="w-64 bg-white border-r border-slate-200 h-screen fixed p-6 flex flex-col justify-between z-40">
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-blue-900 h-screen fixed p-6 flex flex-col justify-between z-40 shadow-xl shadow-blue-950/10">
         <div class="space-y-8">
-            <h2 class="text-2xl font-black text-emerald-600 tracking-tight">💰 FinanceTracker</h2>
+            <div class="flex items-center space-x-3 bg-blue-950 p-3.5 rounded-2xl border border-blue-800 shadow-inner">
+                <div class="bg-yellow-400 text-blue-900 p-1.5 rounded-lg font-black text-sm">⚡</div>
+                <h2 class="text-lg font-extrabold tracking-tighter text-white uppercase">FINANCE<span class="text-yellow-400">.IO</span></h2>
+            </div>
             <nav class="space-y-2">
-                <a href="dashboard.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>📊</span> <span>Dashboard</span></a>
-                <a href="expenses.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>💸</span> <span>Cash Flow Manager</span></a>
-                <a href="goals.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl bg-emerald-50 text-emerald-700 font-bold"><span>🎯</span> <span>Budgets & Goals</span></a>
-                <a href="reports.html" class="flex items-center space-x-3 py-3 px-4 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"><span>📈</span> <span>Analytics Reports</span></a>
+                <a href="dashboard.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>📊</span> <span>Dashboard</span></a>
+                <a href="expenses.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>💸</span> <span>Cash Flow</span></a>
+                <a href="goals.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl bg-yellow-400 text-blue-900 font-extrabold shadow-md shadow-yellow-400/10 text-xs uppercase tracking-wider"><span>🎯</span> <span>Goals</span></a>
+                <a href="reports.html" class="flex items-center space-x-3 py-3.5 px-4 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white font-bold transition-all text-xs uppercase tracking-wider"><span>📈</span> <span>Reports</span></a>
             </nav>
         </div>
-        <div class="pt-4 border-t border-slate-100 space-y-1">
-    <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-semibold transition">
-        <span>👤</span> <span>User Profile</span>
-    </a>
-    
-    <a href="#" onclick="alert('Access Restricted: Admin Credentials Required.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-slate-400 hover:bg-amber-50 hover:text-amber-700 text-xs font-bold tracking-wide transition">
-        <span>🛡️</span> <span>SYSTEM ADMIN</span>
-    </a>
-    </div>
+        <div class="pt-4 border-t border-blue-800 space-y-2">
+            <a href="profile.html" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl text-blue-200 hover:text-white font-extrabold transition-all text-xs uppercase tracking-wider">👤 Profile</a>
+            <a href="#" onclick="alert('Access Restricted.')" class="flex items-center space-x-3 py-2.5 px-4 rounded-xl bg-yellow-400 text-blue-900 text-[10px] font-black tracking-[0.2em] uppercase transition-all justify-center">🛡️ SYSTEM ADMIN</a>
+        </div>
     </aside>
 
     <main class="ml-64 p-10 w-full">
-        <header class="mb-10 border-b border-slate-200 pb-5">
-            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Budgets & Savings Hub</h1>
-            <p class="text-slate-500 text-sm mt-1">Manage limits and watch your emergency reserves grow.</p>
+        <header class="mb-10 border-b border-slate-200 pb-6">
+            <h1 class="text-4xl font-extrabold text-blue-950 tracking-tight">Budgets & Savings Hub</h1>
+            <p class="text-slate-500 text-xs font-semibold mt-1">Configure asset acquisition targets and monitor progress tracking matrix vectors</p>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
-                <h3 class="text-lg font-bold text-slate-900 mb-4">Create a New Goal</h3>
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm h-fit">
+                <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-4 border-b border-slate-100 pb-2">Generate Savings Target</h3>
                 <form id="goalForm" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Goal Name</label>
-                        <input type="text" id="goalName" placeholder="e.g., Emergency Fund, New Laptop" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500 focus:bg-white">
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Goal Name</label>
+                        <input type="text" id="goalName" placeholder="e.g., Tactical Fund" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-xs font-bold text-slate-800 outline-none focus:border-blue-600 transition-all">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Target Amount ($)</label>
-                        <input type="number" id="goalTarget" placeholder="1000.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500 focus:bg-white">
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Target Cap Amount (₹)</label>
+                        <input type="number" id="goalTarget" placeholder="50000.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-xs font-extrabold text-slate-900 outline-none focus:border-blue-600 font-mono transition-all">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Current Saved ($)</label>
-                        <input type="number" id="goalCurrent" placeholder="250.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-sm outline-none focus:border-emerald-500 focus:bg-white">
+                        <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Currently Stored Capital (₹)</label>
+                        <input type="number" id="goalCurrent" placeholder="15000.00" required class="w-full border border-slate-200 rounded-xl p-3 bg-slate-50 text-xs font-extrabold text-slate-900 outline-none focus:border-blue-600 font-mono transition-all">
                     </div>
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-sm transition">Lock In Target Goal</button>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 rounded-xl shadow-md uppercase tracking-widest text-[11px]">Commit Target Parameters</button>
                 </form>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2">
-                <h3 class="text-lg font-bold text-slate-900 mb-6">Active Savings Goals Progress</h3>
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm lg:col-span-2">
+                <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-6 border-b border-slate-100 pb-2">Active Savings Goals Progress Matrix</h3>
                 <div id="goalsContainer" class="space-y-6">
-                    </div>
+                    <!-- Dynamic Progress Bars Load Here -->
+                </div>
             </div>
         </div>
     </main>
@@ -67,30 +74,27 @@
     <script>
         const goalForm = document.getElementById('goalForm');
         const goalsContainer = document.getElementById('goalsContainer');
-
         function getGoals() {
             return JSON.parse(localStorage.getItem('savingsGoals')) || [
-                { name: "Emergency Contingency Reserve", target: 10000, current: 6500 },
-                { name: "Tech Workspace Upgrade Hardware", target: 2500, current: 1200 }
+                { name: "Emergency Contingency Reserve Capital", target: 60000, current: 42000 },
+                { name: "Next-Gen Corporate Workspace Hardware", target: 20000, current: 5000 }
             ];
         }
 
         function displayGoals() {
-            const goals = getGoals();
-            goalsContainer.innerHTML = '';
-
+            const goals = getGoals(); goalsContainer.innerHTML = '';
             goals.forEach((goal, idx) => {
                 const percent = Math.min(Math.round((goal.current / goal.target) * 100), 100);
                 const itemHtml = `
-                    <div class="border border-slate-100 p-4 rounded-xl bg-slate-50 relative">
-                        <div class="flex justify-between text-sm font-bold text-slate-800 mb-2">
+                    <div class="border border-slate-100 p-5 rounded-2xl bg-slate-50/50 relative group hover:border-blue-500 transition">
+                        <div class="flex justify-between text-xs font-bold text-slate-800 mb-2 tracking-wide uppercase">
                             <span>🎯 ${goal.name}</span>
-                            <span class="text-emerald-600">$${goal.current} <span class="text-slate-400 font-normal">of $${goal.target} (${percent}%)</span></span>
+                            <span class="text-blue-900 font-mono text-xs">₹${goal.current.toLocaleString('en-IN')} <span class="text-slate-400 font-bold text-[10px]">of ₹${goal.target.toLocaleString('en-IN')} (${percent}%)</span></span>
                         </div>
-                        <div class="w-full bg-slate-200 rounded-full h-3">
-                            <div class="bg-emerald-600 h-3 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                        <div class="w-full bg-slate-100 border border-slate-200/60 rounded-full h-3 p-0.5 shadow-inner">
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-800 h-2 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
                         </div>
-                        <button onclick="deleteGoal(${idx})" class="absolute top-4 right-4 text-slate-300 hover:text-rose-600 font-bold text-xs">✕ Remove</button>
+                        <button onclick="deleteGoal(${idx})" class="absolute top-5 right-5 text-slate-400 hover:text-red-500 font-bold text-[9px] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">✕ Remove</button>
                     </div>
                 `;
                 goalsContainer.insertAdjacentHTML('beforeend', itemHtml);
@@ -106,17 +110,13 @@
                 current: parseFloat(document.getElementById('goalCurrent').value)
             });
             localStorage.setItem('savingsGoals', JSON.stringify(goals));
-            goalForm.reset();
-            displayGoals();
+            goalForm.reset(); displayGoals();
         });
 
         window.deleteGoal = function(idx) {
-            const goals = getGoals();
-            goals.splice(idx, 1);
-            localStorage.setItem('savingsGoals', JSON.stringify(goals));
-            displayGoals();
+            const goals = getGoals(); goals.splice(idx, 1);
+            localStorage.setItem('savingsGoals', JSON.stringify(goals)); displayGoals();
         }
-
         displayGoals();
     </script>
 </body>
